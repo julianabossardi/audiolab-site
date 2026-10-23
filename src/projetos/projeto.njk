@@ -144,7 +144,7 @@ eleventyComputed:
             </button>
           </h3>
           <div class="accordion-panel" id="{{ qid }}" hidden>
-            {% if q.imagem | img %}<img class="accordion-img" src="{{ q.imagem | img }}" alt="" />{% endif %}
+            {% if q.imagem | img %}<img class="accordion-img" src="{{ q.imagem | img }}" alt="" loading="lazy" decoding="async" />{% endif %}
             {% if q.descricao %}<p>{{ q.descricao }}</p>{% endif %}
             {% if q.link %}<a class="link-arrow" href="{{ q.link }}" target="_blank" rel="noopener">Ver a série {{ icon("link-externo", 16) }}</a>{% endif %}
           </div>
@@ -204,7 +204,7 @@ eleventyComputed:
       <ul class="news-mini-grid">
         {% for n in noticiasDoProjeto | limit(3) %}
         <li class="news-mini">
-          <div class="news-mini-img">{% if n.capa | img %}<img src="{{ n.capa | img }}" alt="" />{% else %}{{ placeholder("[imagem 16:9]") }}{% endif %}</div>
+          <div class="news-mini-img">{% if n.capa | img %}<img src="{{ n.capa | img }}" alt="" loading="lazy" decoding="async" />{% else %}{{ placeholder("[imagem 16:9]") }}{% endif %}</div>
           <h3><a href="/noticias/{{ n.slug }}/">{{ n.titulo }}</a></h3>
           {% if n.data %}<span class="news-date">{{ n.data | formatDate }}</span>{% endif %}
           <span class="link-arrow" aria-hidden="true">Ler a notícia {{ icon("seta", 16) }}</span>

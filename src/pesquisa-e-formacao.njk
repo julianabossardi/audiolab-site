@@ -111,7 +111,7 @@ eleventyComputed:
     <ul class="carousel-track" data-carousel-track>
       {% for f in pesquisa.formacao %}
       <li class="carousel-slide course-card">
-        <div class="course-img">{% if f.foto | img %}<img src="{{ f.foto | img }}" alt="" />{% else %}{{ placeholder("[imagem 16:9]") }}{% endif %}</div>
+        <div class="course-img">{% if f.foto | img %}<img src="{{ f.foto | img }}" alt="" loading="lazy" decoding="async" />{% else %}{{ placeholder("[imagem 16:9]") }}{% endif %}</div>
         <div class="course-body">
           <span class="course-type">{{ f.tipo }}{% if f.ano %} · {{ f.ano }}{% endif %}</span>
           <h3>{{ f.titulo }}</h3>

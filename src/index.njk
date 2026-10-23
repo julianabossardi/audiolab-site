@@ -88,7 +88,7 @@ bodyClass: is-home
       {% for n in outras %}{% if not loop.first %}
       {% set capa = n.capa | img %}
       <li class="news-compact-item">
-        <div class="news-compact-img">{% if capa %}<img src="{{ capa }}" alt="" />{% else %}{{ placeholder("[imagem 16:9]") }}{% endif %}</div>
+        <div class="news-compact-img">{% if capa %}<img src="{{ capa }}" alt="" loading="lazy" decoding="async" />{% else %}{{ placeholder("[imagem 16:9]") }}{% endif %}</div>
         <div>
           <h3><a href="/noticias/{{ n.slug }}/">{{ n.titulo }}</a></h3>
           {% if n.data %}<span class="news-date">{{ icon("calendario", 16) }}{{ n.data | formatDate }}</span>{% endif %}

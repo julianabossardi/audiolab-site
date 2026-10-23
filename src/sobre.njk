@@ -124,7 +124,7 @@ description: "Conheça a história, a equipe e os valores do AudioLab, o Laborat
 <section class="section" aria-labelledby="titulo-valores">
   <div class="wrap sobre-valores">
     <div class="sobre-valores-photo framed" data-reveal="up">
-      {% if sobre.foto_uerj | img %}<img src="{{ sobre.foto_uerj | img }}" alt="Campus da UERJ" />{% else %}{{ placeholder("[imagem 4:3]", "4-3") }}{% endif %}
+      {% if sobre.foto_uerj | img %}<img src="{{ sobre.foto_uerj | img }}" alt="Campus da UERJ" loading="lazy" decoding="async" />{% else %}{{ placeholder("[imagem 4:3]", "4-3") }}{% endif %}
     </div>
     <div>
       <h2 class="section-title" id="titulo-valores"><span class="al-section-marker" aria-hidden="true"></span>Queremos uma UERJ +</h2>
@@ -152,7 +152,7 @@ description: "Conheça a história, a equipe e os valores do AudioLab, o Laborat
     <li>
       {% if item.foto | img %}
       <button type="button" class="photo-carousel-item framed" data-lightbox-item data-caption="{{ item.legenda }}" aria-label="Ampliar foto {{ loop.index }}{% if item.legenda %}: {{ item.legenda }}{% endif %}">
-        <img src="{{ item.foto | img }}" alt="" />
+        <img src="{{ item.foto | img }}" alt="" loading="lazy" decoding="async" />
       </button>
       {% else %}
       <div class="photo-carousel-item">{{ placeholder("[imagem 4:3]", "4-3") }}</div>

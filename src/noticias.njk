@@ -38,7 +38,7 @@ description: "Acompanhe as notícias e produções do AudioLab, o Laboratório d
       {% for n in noticias %}
       {% set capa = n.capa | img %}
       <li class="news-row" data-projeto="{{ n.projeto_relacionado or '' }}" data-tema="{{ n.tema or '' }}">
-        <div class="news-row-img">{% if capa %}<img src="{{ capa }}" alt="" />{% else %}{{ placeholder("[imagem 16:9]") }}{% endif %}</div>
+        <div class="news-row-img">{% if capa %}<img src="{{ capa }}" alt="" loading="lazy" decoding="async" />{% else %}{{ placeholder("[imagem 16:9]") }}{% endif %}</div>
         <div class="news-row-body">
           <h2><a href="/noticias/{{ n.slug }}/">{{ n.titulo }}</a></h2>
           {% if n.subtitulo %}<p>{{ n.subtitulo }}</p>{% endif %}
