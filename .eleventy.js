@@ -55,8 +55,35 @@ async function aparaLogos() {
   }
 }
 
+// Cada deploy é uma cópia completa de _site, então imagens de 30 MB subidas
+// pelo CMS pesam em todo deploy. Depois do build, as imagens de _site/uploads
+// são reduzidas (lado maior até 2000px, recompressão) mantendo nome e formato,
+// para as URLs do CMS continuarem valendo. Os originais em uploads/ não mudam.
+const OTIMIZA_MAX_LADO = 2000;
+
+async function otimizaUploads() {
+  const dir = path.join(__dirname, "_site/uploads");
+  if (!fs.existsSync(dir)) return;
+  let sharp;
+  try { sharp = require("sharp"); } catch { return; }
+  let antes = 0, depois = 0;
+  for (const f of fs.readdirSync(dir).filter((f) => /\.(jpe?g|png)$/i.test(f))) {
+    const file = path.join(dir, f);
+    try {
+      const tamanho = fs.statSync(file).size;
+      antes += tamanho;
+      if (tamanho < 200 * 1024) { depois += tamanho; continue; }
+      const img = sharp(file).rotate().resize({ width: OTIMIZA_MAX_LADO, height: OTIMIZA_MAX_LADO, fit: "inside", withoutEnlargement: true });
+      const buf = await (/\.png$/i.test(f) ? img.png({ compressionLevel: 9, palette: false }) : img.jpeg({ quality: 82, mozjpeg: true })).toBuffer();
+      if (buf.length < tamanho) { fs.writeFileSync(file, buf); depois += buf.length; } else depois += tamanho;
+    } catch (e) { console.warn("[uploads] não consegui otimizar " + f + ": " + e.message); }
+  }
+  console.log("[uploads] " + (antes / 1048576).toFixed(1) + " MB → " + (depois / 1048576).toFixed(1) + " MB");
+}
+
 module.exports = function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", aparaLogos);
+  eleventyConfig.on("eleventy.after", otimizaUploads);
   eleventyConfig.watchIgnores.add("src/assets/img/logos-aparados/**");
   eleventyConfig.addPassthroughCopy("admin");
   eleventyConfig.addPassthroughCopy("uploads");
