@@ -57,9 +57,9 @@ async function aparaLogos() {
 
 // Cada deploy é uma cópia completa de _site, então imagens de 30 MB subidas
 // pelo CMS pesam em todo deploy. Depois do build, as imagens de _site/uploads
-// são reduzidas (lado maior até 2000px, recompressão) mantendo nome e formato,
+// são reduzidas (lado maior até 1600px, recompressão) mantendo nome e formato,
 // para as URLs do CMS continuarem valendo. Os originais em uploads/ não mudam.
-const OTIMIZA_MAX_LADO = 2000;
+const OTIMIZA_MAX_LADO = 1600;
 
 async function otimizaUploads() {
   const dir = path.join(__dirname, "_site/uploads");
@@ -72,9 +72,9 @@ async function otimizaUploads() {
     try {
       const tamanho = fs.statSync(file).size;
       antes += tamanho;
-      if (tamanho < 200 * 1024) { depois += tamanho; continue; }
+      if (tamanho < 100 * 1024) { depois += tamanho; continue; }
       const img = sharp(file).rotate().resize({ width: OTIMIZA_MAX_LADO, height: OTIMIZA_MAX_LADO, fit: "inside", withoutEnlargement: true });
-      const buf = await (/\.png$/i.test(f) ? img.png({ compressionLevel: 9, palette: false }) : img.jpeg({ quality: 82, mozjpeg: true })).toBuffer();
+      const buf = await (/\.png$/i.test(f) ? img.png({ palette: true, quality: 90, effort: 8, compressionLevel: 9 }) : img.jpeg({ quality: 80, mozjpeg: true })).toBuffer();
       if (buf.length < tamanho) { fs.writeFileSync(file, buf); depois += buf.length; } else depois += tamanho;
     } catch (e) { console.warn("[uploads] não consegui otimizar " + f + ": " + e.message); }
   }
