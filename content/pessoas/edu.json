@@ -1,7 +1,7 @@
 {
   "nome": "Eduardo Campos",
   "ordem": 10,
-  "funcao": "Bolsista de Iniciação Científica, graduação",
+  "funcao": "Pesquisador",
   "foto": "",
   "linkedin": "",
   "projetos": [
@@ -9,5 +9,6 @@
     "Escola de Narradores",
     "Política nas Rampas"
   ],
-  "periodo": ""
+  "periodo": "",
+  "vinculo": "Graduando na FCS/UERJ · Bolsista de Iniciação Científica"
 }

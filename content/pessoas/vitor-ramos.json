@@ -1,11 +1,12 @@
 {
   "nome": "Vitor Ramos",
   "ordem": 60,
-  "funcao": "Pesquisa, doutorado",
+  "funcao": "Pesquisador",
   "foto": "",
   "linkedin": "",
   "projetos": [
     "JONAMI"
   ],
-  "periodo": ""
+  "periodo": "",
+  "vinculo": "Doutorando no PPGCOM/UERJ"
 }

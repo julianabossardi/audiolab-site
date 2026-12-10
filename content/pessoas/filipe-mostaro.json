@@ -1,11 +1,12 @@
 {
   "nome": "Filipe Mostaro",
   "ordem": 1,
-  "funcao": "Coordenador ",
+  "funcao": "Coordenador",
   "foto": "/uploads/foto-filipe-mostaro-coordenador-audiolab.jpg",
   "linkedin": "",
   "projetos": [
     "Todos os projetos"
   ],
-  "periodo": "Desde 2022"
+  "periodo": "Desde 2022",
+  "vinculo": "Professor da FCS e do PPGCOM/UERJ"
 }

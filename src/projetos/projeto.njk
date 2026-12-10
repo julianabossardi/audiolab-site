@@ -225,8 +225,8 @@ eleventyComputed:
       </div>
       <ul class="people-grid people-grid--text">
         {% for m in equipe %}
-        <li class="person person--text">
-          <h3 class="person-name">{{ m.nome }}</h3>
+        <li class="person person--text{% if not m.voluntario %} person--link{% endif %}">
+          <h3 class="person-name">{% if m.voluntario %}{{ m.nome }}{% else %}<a class="person-open" href="/sobre/?pessoa={{ m.perfil }}#equipe">{{ m.nome }}</a>{% endif %}</h3>
           {% if m.funcao %}<p class="person-role">{{ m.funcao }}</p>{% endif %}
         </li>
         {% endfor %}

@@ -16,6 +16,7 @@
     <link rel="icon" href="/assets/img/logo-audiolab-sm.webp" />
     <link rel="stylesheet" href="/assets/css/audiolab-tokens.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
+    {% set coresCss = coresProjetosCss() %}{% if coresCss %}<style>{{ coresCss | safe }}</style>{% endif %}
 
     <!-- Open Graph / Twitter Card: como o link aparece ao ser compartilhado -->
     <meta property="og:type" content="{{ ogTipo or 'website' }}" />

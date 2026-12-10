@@ -16,6 +16,9 @@ eleventyComputed:
 {% set capa = n.capa | img %}
 {% set projeto = null %}
 {% for p in projetos %}{% if p.slug == n.projeto_relacionado %}{% set projeto = p %}{% endif %}{% endfor %}
+{% set produtores = (pessoas | pessoasPorSlug(n.producao)) if publicacao.pessoas else [] %}
+{% set autores = [] %}
+{% for a in produtores %}{% set autores = (autores.push({ "@type": "Person", "name": a.nome, "url": site.url + "/equipe/" + a.perfil + "/" }), autores) %}{% endfor %}
 
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
@@ -29,7 +32,7 @@ eleventyComputed:
       "dateModified": n.data or undefined,
       "inLanguage": "pt-BR",
       "mainEntityOfPage": site.url + "/noticias/" + n.slug + "/",
-      "author": { "@id": site.url + "/#organizacao" },
+      "author": autores if autores.length else { "@id": site.url + "/#organizacao" },
       "publisher": { "@id": site.url + "/#organizacao" }
     },
     {
@@ -55,6 +58,9 @@ eleventyComputed:
       {% endif %}
       <h1>{{ n.titulo }}</h1>
       {% if n.subtitulo %}<p class="lead">{{ n.subtitulo }}</p>{% endif %}
+      {% if produtores.length %}
+      <p class="article-byline">Produzido por {% for a in produtores %}<a href="/sobre/?pessoa={{ a.perfil }}#equipe">{{ a.nome }}</a>{% if not loop.last %}{{ " e " if loop.revindex == 2 else ", " }}{% endif %}{% endfor %}</p>
+      {% endif %}
     </div>
   </header>
 

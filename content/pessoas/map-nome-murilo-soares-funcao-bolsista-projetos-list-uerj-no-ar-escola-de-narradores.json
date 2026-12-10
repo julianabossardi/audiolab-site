@@ -1,10 +1,11 @@
 {
-  "nome": "Murilo Soares ",
+  "nome": "Murilo Soares",
   "ordem": 17,
-  "funcao": "Bolsista ",
+  "funcao": "Bolsista",
   "projetos": [
     "UERJ no Ar",
     "Escola de Narradores",
     "Ateliê do Podcast"
-  ]
+  ],
+  "vinculo": "Graduando na FCS/UERJ"
 }

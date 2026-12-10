@@ -1,7 +1,7 @@
 {
   "nome": "Gustavo Vicente",
   "ordem": 3,
-  "funcao": "Pesquisa, Doutorado, Bolsista Proatec",
+  "funcao": "Pesquisador",
   "projetos": [
     "AudioLab",
     "JONAMI",
@@ -9,5 +9,6 @@
   ],
   "foto": "",
   "linkedin": "",
-  "periodo": ""
+  "periodo": "",
+  "vinculo": "Doutorando no PPGCOM/UERJ · Bolsista Proatec"
 }

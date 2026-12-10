@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const markdownIt = require("markdown-it");
-const { brandFor, slugify, PRINCIPAIS } = require("./src/_data/projectBrands.js");
+const { brandFor, slugify, PRINCIPAIS, coresCss } = require("./src/_data/projectBrands.js");
 
 // Caminho público → arquivo no disco, para conferir se a imagem existe.
 const PUBLIC_DIRS = { "/uploads/": "uploads/", "/assets/": "src/assets/" };
@@ -120,6 +120,20 @@ module.exports = function (eleventyConfig) {
   // JSON para <script type="application/ld+json"> (dados estruturados).
   eleventyConfig.addFilter("json", (obj) => JSON.stringify(obj).replace(/</g, "\\u003c"));
 
+  // Notícias produzidas por uma pessoa (campo "producao", lista de slugs).
+  eleventyConfig.addFilter("producoesDe", (list, slug) => (list || []).filter((n) => (n.producao || []).includes(slug)));
+
+  // Pessoas a partir de uma lista de slugs, na ordem da lista.
+  eleventyConfig.addFilter("pessoasPorSlug", (pessoas, slugs) =>
+    (slugs || []).map((s) => (pessoas || []).find((p) => p.slug === s)).filter(Boolean)
+  );
+
+  // Iniciais para o espaço da foto: "Juliana Bossardi" → "JB".
+  eleventyConfig.addFilter("iniciais", (nome) => {
+    const partes = String(nome || "").trim().split(/\s+/).filter((w) => !/^(d[aeo]s?|e)$/i.test(w));
+    return ((partes[0] || "")[0] || "").concat(partes.length > 1 ? partes[partes.length - 1][0] : "").toUpperCase();
+  });
+
   // Notícias que citam um projeto em "projeto_relacionado".
   eleventyConfig.addFilter("relatedNoticias", (list, slug) => (list || []).filter((n) => n.projeto_relacionado === slug));
 
@@ -198,6 +212,7 @@ module.exports = function (eleventyConfig) {
 
   // Cor-código, sigla e logo padrão do projeto (src/_data/projectBrands.js).
   eleventyConfig.addFilter("brand", (nome) => brandFor(nome));
+  eleventyConfig.addGlobalData("coresProjetosCss", () => coresCss);
 
   // Primeiros N itens de uma lista. O "slice" nativo do Nunjucks divide a
   // lista em N grupos, não corta os N primeiros.

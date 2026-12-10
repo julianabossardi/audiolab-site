@@ -192,20 +192,30 @@ description: "Conheça a história, a equipe e os valores do AudioLab, o Laborat
 
 <!-- quem faz parte -->
 {% if publicacao.pessoas and pessoas.length %}
+{% set nVoluntarios = pessoas | selectattr("voluntario") | length %}
+{% set nEquipe = pessoas.length - nVoluntarios %}
 <section class="section" id="equipe" aria-labelledby="titulo-equipe">
   <div class="wrap">
     <h2 class="section-title" id="titulo-equipe"><span class="al-section-marker" aria-hidden="true"></span>Quem faz parte</h2>
+    <div class="team-tabs" role="tablist" aria-label="Grupos">
+      <button type="button" class="team-tab" role="tab" id="aba-equipe" data-aba="equipe" aria-selected="true" aria-controls="lista-equipe">Equipe <span class="team-tab-count">{{ nEquipe }}</span></button>
+      {% if nVoluntarios %}<button type="button" class="team-tab" role="tab" id="aba-voluntarios" data-aba="voluntarios" aria-selected="false" aria-controls="lista-equipe" tabindex="-1">Voluntários <span class="team-tab-count">{{ nVoluntarios }}</span></button>{% endif %}
+    </div>
     <div class="chips" role="group" aria-label="Filtrar por projeto">
       {% for f in filtros %}
       <button type="button" class="chip" data-filtro="{{ f[0] }}" aria-pressed="{{ 'true' if f[0] == 'todos' else 'false' }}" aria-controls="lista-equipe">{{ f[1] }}</button>
       {% endfor %}
     </div>
-    <ul class="people-grid people-grid--text" id="lista-equipe">
+    <ul class="people-grid people-grid--text" id="lista-equipe" role="tabpanel" aria-labelledby="aba-equipe">
       {% for m in pessoas %}
       {% set todos = "Todos os projetos" in m.projetos %}
       {% set etiquetas = ["Todos os projetos"] if todos else m.projetos %}
-      <li class="person person--text" data-projetos="{% for x in m.projetos %}{{ x | slugify }} {% endfor %}"{% if todos %} data-todos{% endif %}>
+      <li class="person person--text{% if not m.voluntario %} person--link{% endif %}" data-aba="{{ 'voluntarios' if m.voluntario else 'equipe' }}" data-projetos="{% for x in m.projetos %}{{ x | slugify }} {% endfor %}"{% if todos %} data-todos{% endif %}{% if m.voluntario %} hidden{% endif %}>
+        {% if m.voluntario %}
         <h3 class="person-name">{{ m.nome }}</h3>
+        {% else %}
+        <h3 class="person-name"><button type="button" class="person-open" data-perfil="{{ m.perfil }}" aria-haspopup="dialog">{{ m.nome }}</button></h3>
+        {% endif %}
         {% if m.funcao %}<p class="person-role">{{ m.funcao }}</p>{% endif %}
         {% if etiquetas.length %}
         <ul class="person-tags" aria-label="Projetos">
@@ -215,11 +225,75 @@ description: "Conheça a história, a equipe e os valores do AudioLab, o Laborat
           {% if etiquetas.length > 2 %}<li class="person-tag person-tag--more" title="{{ etiquetas.slice(2).join(', ') }}"><span aria-hidden="true">+{{ etiquetas.length - 2 }}</span><span class="al-visually-hidden">{{ etiquetas.slice(2).join(", ") }}</span></li>{% endif %}
         </ul>
         {% endif %}
+        {% if not m.voluntario %}<span class="person-more" aria-hidden="true">Ver perfil {{ icon("seta", 14) }}</span>{% endif %}
       </li>
       {% endfor %}
     </ul>
     <p class="empty-state" id="equipe-vazia" hidden>Nenhuma pessoa cadastrada neste projeto ainda.</p>
   </div>
+
+  <!-- perfil: um pop-up para todos; o conteúdo vem do <template> da pessoa -->
+  <div class="modal-overlay profile-overlay" id="perfilOverlay" role="dialog" aria-modal="true" aria-labelledby="perfilNome" hidden>
+    <div class="profile-modal" id="perfilModal">
+      <button type="button" class="modal-close" data-close-perfil aria-label="Fechar">{{ icon("fechar", 20) }}</button>
+      <div id="perfilConteudo"></div>
+    </div>
+  </div>
+  {% for m in pessoas %}
+  {% set foto = m.foto | img %}
+  {% set producoes = noticias | producoesDe(m.slug) %}
+  {% set todos = "Todos os projetos" in m.projetos %}
+  {% set etiquetas = ["Todos os projetos"] if todos else m.projetos %}
+  <template id="perfil-{{ m.perfil }}">
+    <div class="profile-top">
+      <div class="profile-photo">{% if foto %}<img src="{{ foto }}" alt="Foto de {{ m.nome }}" />{% else %}<span class="profile-initials" aria-hidden="true">{{ m.nome | iniciais }}</span>{% endif %}</div>
+      <div class="profile-info">
+        <h2 class="profile-name" id="perfilNome">{{ m.nome }}</h2>
+        {% if m.funcao %}<p class="profile-role">{{ m.funcao }}</p>{% endif %}
+        {% if m.vinculo %}<p class="profile-context">{{ m.vinculo }}</p>{% endif %}
+        {% if m.bio %}<p class="profile-bio">{{ m.bio }}</p>{% endif %}
+        {% if etiquetas.length %}
+        <ul class="person-tags profile-tags" aria-label="Projetos">
+          {% for x in etiquetas %}
+          <li class="person-tag"{% if x != "Todos os projetos" and x != "AudioLab" and x != "JONAMI" %} data-project="{{ (x | brand).key }}"{% endif %}>{{ x }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if m.linkedin or m.instagram or m.lattes or m.site or m.email %}
+        <ul class="profile-links" aria-label="Links">
+          {% if m.linkedin %}<li><a href="{{ m.linkedin }}" target="_blank" rel="noopener">{{ socialIcon("linkedin", 18) }}LinkedIn</a></li>{% endif %}
+          {% if m.instagram %}<li><a href="{{ m.instagram }}" target="_blank" rel="noopener">{{ socialIcon("instagram", 18) }}Instagram</a></li>{% endif %}
+          {% if m.lattes %}<li><a href="{{ m.lattes }}" target="_blank" rel="noopener">{{ icon("link-externo", 18) }}Lattes</a></li>{% endif %}
+          {% if m.site %}<li><a href="{{ m.site }}" target="_blank" rel="noopener">{{ icon("link-externo", 18) }}Site</a></li>{% endif %}
+          {% if m.email %}<li><a href="mailto:{{ m.email }}">{{ icon("email", 18) }}{{ m.email }}</a></li>{% endif %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+    {% if producoes.length %}
+    <div class="profile-works">
+      <div class="section-head">
+        <h3 class="profile-works-title"><span class="al-section-marker" aria-hidden="true"></span>Publicações <span class="team-tab-count">{{ producoes.length }}</span></h3>
+        {% if producoes.length > 1 %}
+        <div class="carousel-controls">
+          <button type="button" class="icon-btn icon-btn--light" data-works-prev aria-label="Publicações: anterior">{{ icon("seta-esquerda", 20) }}</button>
+          <button type="button" class="icon-btn icon-btn--light" data-works-next aria-label="Publicações: próxima">{{ icon("seta-direita", 20) }}</button>
+        </div>
+        {% endif %}
+      </div>
+      <ul class="profile-works-track" data-works-track>
+        {% for n in producoes %}
+        <li class="work-card">
+          <div class="work-card-img">{% if n.capa | img %}<img src="{{ n.capa | img }}" alt="" loading="lazy" decoding="async" />{% else %}{{ placeholder("[imagem 16:9]") }}{% endif %}</div>
+          <span class="work-card-type">Notícia{% if n.data %} · {{ n.data | formatDate }}{% endif %}</span>
+          <h4 class="work-card-title"><a href="/noticias/{{ n.slug }}/">{{ n.titulo }}</a></h4>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </template>
+  {% endfor %}
 </section>
 {% endif %}
 
@@ -249,35 +323,131 @@ description: "Conheça a história, a equipe e os valores do AudioLab, o Laborat
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lightbox.hidden) close(); });
   }
 
-  // Quem faz parte: filtro por projeto, também pelo parâmetro ?projeto=.
+  // Quem faz parte: abas (Equipe / Voluntários) e filtro por projeto,
+  // também pelos parâmetros ?aba= e ?projeto=.
   var lista = document.getElementById("lista-equipe");
   if (!lista) return;
   var chips = document.querySelectorAll("[data-filtro]");
+  var abas = document.querySelectorAll("[data-aba][role=tab]");
   var pessoas = lista.querySelectorAll(".person");
   var vazio = document.getElementById("equipe-vazia");
   var especiais = { audiolab: true, jonami: true };
+  var estado = { aba: "equipe", projeto: "todos" };
 
-  function filtrar(valor, atualizarUrl) {
+  function atualizarUrl() {
+    if (!window.history.replaceState) return;
+    var url = new URL(window.location.href);
+    if (estado.projeto === "todos") url.searchParams.delete("projeto"); else url.searchParams.set("projeto", estado.projeto);
+    if (estado.aba === "equipe") url.searchParams.delete("aba"); else url.searchParams.set("aba", estado.aba);
+    url.hash = "equipe";
+    window.history.replaceState(null, "", url);
+  }
+
+  function aplicar(mudouUrl) {
+    var valor = estado.projeto;
     var existe = Array.prototype.some.call(chips, function (c) { return c.getAttribute("data-filtro") === valor; });
-    if (!existe) valor = "todos";
+    if (!existe) valor = estado.projeto = "todos";
+    if (!document.querySelector('[role=tab][data-aba="' + estado.aba + '"]')) estado.aba = "equipe";
     chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-filtro") === valor)); });
+    abas.forEach(function (a) {
+      var ativa = a.getAttribute("data-aba") === estado.aba;
+      a.setAttribute("aria-selected", String(ativa));
+      a.tabIndex = ativa ? 0 : -1;
+      if (ativa) lista.setAttribute("aria-labelledby", a.id);
+    });
     var visiveis = 0;
     pessoas.forEach(function (p) {
       var projetos = (p.getAttribute("data-projetos") || "").split(" ");
-      var mostra = valor === "todos" || projetos.indexOf(valor) !== -1 || (!especiais[valor] && p.hasAttribute("data-todos"));
+      var naAba = p.getAttribute("data-aba") === estado.aba;
+      var noProjeto = valor === "todos" || projetos.indexOf(valor) !== -1 || (!especiais[valor] && p.hasAttribute("data-todos"));
+      var mostra = naAba && noProjeto;
       p.hidden = !mostra;
       if (mostra) visiveis++;
     });
     vazio.hidden = visiveis > 0;
-    if (atualizarUrl && window.history.replaceState) {
-      var url = new URL(window.location.href);
-      if (valor === "todos") url.searchParams.delete("projeto"); else url.searchParams.set("projeto", valor);
-      url.hash = "equipe";
-      window.history.replaceState(null, "", url);
-    }
+    if (mudouUrl) atualizarUrl();
   }
-  chips.forEach(function (c) { c.addEventListener("click", function () { filtrar(c.getAttribute("data-filtro"), true); }); });
-  var inicial = new URLSearchParams(window.location.search).get("projeto");
-  if (inicial) filtrar(inicial, false);
+  chips.forEach(function (c) { c.addEventListener("click", function () { estado.projeto = c.getAttribute("data-filtro"); aplicar(true); }); });
+  abas.forEach(function (a, i) {
+    a.addEventListener("click", function () { estado.aba = a.getAttribute("data-aba"); aplicar(true); });
+    a.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var prox = abas[(i + (e.key === "ArrowRight" ? 1 : abas.length - 1)) % abas.length];
+      prox.focus(); prox.click();
+    });
+  });
+  var params = new URLSearchParams(window.location.search);
+  estado.projeto = params.get("projeto") || "todos";
+  estado.aba = params.get("aba") || "equipe";
+  aplicar(false);
+
+  // Perfil: pop-up com o <template> da pessoa. Abre pelo nome ou pelo
+  // endereço ?pessoa=slug (o link do perfil, /equipe/slug/, leva até aqui).
+  var overlay = document.getElementById("perfilOverlay");
+  var conteudo = document.getElementById("perfilConteudo");
+  var fechar = overlay.querySelector("[data-close-perfil]");
+  var gatilho = null;
+
+  function urlPessoa(slug) {
+    if (!window.history.replaceState) return;
+    var url = new URL(window.location.href);
+    if (slug) url.searchParams.set("pessoa", slug); else url.searchParams.delete("pessoa");
+    window.history.replaceState(null, "", url);
+  }
+
+  function abrirPerfil(slug, origem) {
+    var tpl = document.getElementById("perfil-" + slug);
+    if (!tpl) return false;
+    gatilho = origem || null;
+    conteudo.replaceChildren(tpl.content.cloneNode(true));
+    ligarPerfil(conteudo);
+    overlay.hidden = false;
+    overlay.scrollTop = 0;
+    document.documentElement.classList.add("menu-open");
+    urlPessoa(slug);
+    fechar.focus();
+    return true;
+  }
+
+  function fecharPerfil() {
+    overlay.hidden = true;
+    conteudo.replaceChildren();
+    document.documentElement.classList.remove("menu-open");
+    urlPessoa(null);
+    if (gatilho) gatilho.focus();
+  }
+
+  function ligarPerfil(raiz) {
+    var trilho = raiz.querySelector("[data-works-track]");
+    if (!trilho) return;
+    function passo() {
+      var card = trilho.querySelector(".work-card");
+      var gap = parseFloat(getComputedStyle(trilho).columnGap) || 0;
+      return card ? card.getBoundingClientRect().width + gap : trilho.clientWidth;
+    }
+    var ant = raiz.querySelector("[data-works-prev]");
+    var prox = raiz.querySelector("[data-works-next]");
+    if (ant) ant.addEventListener("click", function () { trilho.scrollBy({ left: -passo(), behavior: "smooth" }); });
+    if (prox) prox.addEventListener("click", function () { trilho.scrollBy({ left: passo(), behavior: "smooth" }); });
+  }
+
+  lista.querySelectorAll("[data-perfil]").forEach(function (btn) {
+    btn.addEventListener("click", function () { abrirPerfil(btn.getAttribute("data-perfil"), btn); });
+  });
+  fechar.addEventListener("click", fecharPerfil);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) fecharPerfil(); });
+  document.addEventListener("keydown", function (e) {
+    if (overlay.hidden) return;
+    if (e.key === "Escape") fecharPerfil();
+    if (e.key === "Tab") {
+      // mantém o foco dentro do pop-up
+      var focaveis = overlay.querySelectorAll("a[href], button, input");
+      var primeiro = focaveis[0], ultimo = focaveis[focaveis.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+    }
+  });
+  var inicialPessoa = params.get("pessoa");
+  if (inicialPessoa) abrirPerfil(inicialPessoa, lista.querySelector('[data-perfil="' + inicialPessoa + '"]'));
 })();
 </script>

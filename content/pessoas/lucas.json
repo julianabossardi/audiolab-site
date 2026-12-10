@@ -1,11 +1,12 @@
 {
   "nome": "Lucas Martins",
   "ordem": 40,
-  "funcao": "Pesquisa, mestrado",
+  "funcao": "Pesquisador",
   "foto": "",
   "linkedin": "",
   "projetos": [
     "JONAMI"
   ],
-  "periodo": ""
+  "periodo": "",
+  "vinculo": "Mestrando no PPGCOM/UERJ"
 }

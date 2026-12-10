@@ -1,11 +1,12 @@
 {
   "nome": "João Gabriel Nicolli",
   "ordem": 36,
-  "funcao": "Pesquisa, graduação",
+  "funcao": "Pesquisador",
   "foto": "",
   "linkedin": "",
   "projetos": [
     "JONAMI"
   ],
-  "periodo": ""
+  "periodo": "",
+  "vinculo": "Graduando na FCS/UERJ"
 }

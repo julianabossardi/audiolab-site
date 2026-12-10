@@ -23,7 +23,7 @@ const BRANDS = [
   { key: "petrol-600", slug: "a-gente-da-ciencia", artigo: "", sigla: "GC", tipo: "Projeto" },
   { key: "petrol-800", slug: "radioatividade", sigla: "RA", tipo: "Projeto" },
   { key: "petrol-700", slug: "mergulhando", sigla: "MG", tipo: "Projeto" },
-  { key: "petrol-600", slug: "uerj-no-ar", sigla: "UA", tipo: "Projeto" },
+  { key: "petrol-600", slug: "uerj-no-ar", sigla: "UA", tipo: "Projeto", cor: "#1f80ff" },
   { key: "petrol-800", slug: "audiolabgeo", sigla: "GE", tipo: "Projeto" },
   { key: "petrol-700", slug: "politica-nas-rampas", sigla: "PR", tipo: "Projeto" },
 ];
@@ -50,10 +50,27 @@ function fallback(nome) {
   return { key: "petrol-700", slug: slugify(nome), sigla, tipo: "Projeto" };
 }
 
+// Cor própria: "cor" na lista acima (só aqui, de propósito fora do CMS,
+// para as cores ficarem sob controle da coordenação do site). A partir
+// dela, lib/cores.js monta os tons; o CSS sai do filtro "coresProjetos"
+// (base.njk), com a chave data-project="cor-<slug>". Não usar nos três
+// principais, que já têm paleta completa em audiolab-tokens.css.
+const { variantes } = require("../../lib/cores.js");
+const CORES = Object.fromEntries(BRANDS.filter((b) => b.cor && variantes(b.cor)).map((b) => [b.slug, variantes(b.cor)]));
+const coresProprias = () => CORES;
+
 function brandFor(nome) {
   const slug = slugify(nome);
   const found = BRANDS.find((b) => b.slug === slug) || fallback(nome);
-  return { logo: "", logoBg: "var(--project-hero)", artigo: "o", principal: PRINCIPAIS.includes(found.slug), ...found };
+  const cor = coresProprias()[found.slug];
+  return { logo: "", logoBg: "var(--project-hero)", artigo: "o", principal: PRINCIPAIS.includes(found.slug), ...found, ...(cor ? { key: "cor-" + found.slug } : {}) };
 }
 
-module.exports = { BRANDS, PRINCIPAIS, brandFor, slugify };
+// Regras CSS das cores próprias, uma por projeto.
+function coresCss() {
+  return Object.entries(coresProprias())
+    .map(([slug, v]) => '[data-project="cor-' + slug + '"]{--project-base:' + v.base + ";--project-on:" + v.on + ";--project-text:" + v.text + ";--project-soft:" + v.soft + ";--project-hero:" + v.hero + ";--project-dark:" + v.dark + ";--project-accent:var(--lime-500)}")
+    .join("\n");
+}
+
+module.exports = { BRANDS, PRINCIPAIS, brandFor, slugify, coresCss };

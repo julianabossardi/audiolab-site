@@ -106,7 +106,13 @@ collections:
     fields:
       - { label: "Nome", name: "nome", widget: "string" }
       - { label: "Ordem", name: "ordem", widget: "number", value_type: "int", required: false }
-      - { label: "Função", name: "funcao", widget: "string", required: false, hint: "Uma só por pessoa." }
+      - { label: "Cargo / função", name: "funcao", widget: "string", required: false, hint: "O que a pessoa faz no AudioLab, uma só. Ex.: Pesquisadora, Repórter, Coordenador." }
+      - label: "Aba em Quem faz parte"
+        name: "aba"
+        widget: "select"
+        required: false
+        options: ["Equipe", "Voluntários"]
+        hint: "Vazio: função Voluntário(a) vai para Voluntários, o resto para Equipe. Só quem está na Equipe abre o perfil ao clicar no nome."
       - label: "Projetos"
         name: "projetos"
         widget: "select"
@@ -127,6 +133,16 @@ collections:
           - "UERJ no Ar"
           - "AudioLabGeo"
           - "Política nas Rampas"
+      # Perfil (pop-up ao clicar no nome, em Sobre › Quem faz parte)
+      - { label: "Foto", name: "foto", widget: "image", required: false, hint: "Retrato vertical (4:5). Sem foto, aparecem as iniciais." }
+      - { label: "Mini bio", name: "bio", widget: "text", required: false, hint: "Duas a quatro frases, em terceira pessoa." }
+      - { label: "Situação atual", name: "vinculo", widget: "string", required: false, hint: "Aparece abaixo da função, no perfil. Ex.: Mestranda no PPGCOM/UERJ, Graduando em Jornalismo (FCS/UERJ)." }
+      - { label: "E-mail", name: "email", widget: "string", required: false }
+      - { label: "LinkedIn (link)", name: "linkedin", widget: "string", required: false }
+      - { label: "Instagram (link)", name: "instagram", widget: "string", required: false }
+      - { label: "Currículo Lattes (link)", name: "lattes", widget: "string", required: false }
+      - { label: "Site ou portfólio (link)", name: "site", widget: "string", required: false }
+      - { label: "Período", name: "periodo", widget: "string", required: false, hint: "Ex.: desde 2024." }
 
   - name: "noticias"
     label: "Notícias"
@@ -156,6 +172,16 @@ collections:
         value_field: "{{slug}}"
         required: false
         hint: "Usado no filtro por projeto e na página do projeto"
+      - label: "Produzido por"
+        name: "producao"
+        widget: "relation"
+        collection: "pessoas"
+        search_fields: ["nome"]
+        display_fields: ["nome"]
+        value_field: "{{slug}}"
+        multiple: true
+        required: false
+        hint: "Quem produziu a notícia. Aparece no topo da notícia e no perfil da pessoa."
       - { label: "Link externo", name: "link", widget: "string", required: false, hint: "Se preenchido, a página da notícia mostra um destaque com esse link antes do texto" }
       - { label: "Corpo da notícia", name: "corpo", widget: "markdown", required: false }
 

@@ -1,0 +1,44 @@
+---
+pagination:
+  data: pessoas
+  size: 1
+  alias: m
+permalink: "/equipe/{{ m.perfil }}/index.html"
+eleventyExcludeFromCollections: true
+---
+{#
+  Link do perfil, para a pessoa pôr no currículo ou nas redes. Por enquanto
+  o perfil é um pop-up no Sobre: esta página só dá título, texto e imagem
+  ao link compartilhado e leva até lá. Quando houver página completa da
+  pessoa, ela entra neste mesmo endereço e os links já divulgados valem.
+#}
+{% set foto = m.foto | img %}
+{% set imagem = (foto if foto.startsWith("http") else site.url + foto) if foto else site.url + "/assets/img/og-default.png" %}
+{% set titulo = m.nome + " · AudioLab" %}
+{% set texto = (m.bio | resumo) if m.bio else ([m.funcao, m.vinculo, "AudioLab, Laboratório de Áudio da FCS/UERJ"] | select | join(" · ")) %}
+{% set destino = "/sobre/?pessoa=" + m.perfil + "#equipe" %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ titulo }}</title>
+<meta name="description" content="{{ texto }}" />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="{{ site.url }}/equipe/{{ m.perfil }}/" />
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content="AudioLab" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:url" content="{{ site.url }}/equipe/{{ m.perfil }}/" />
+<meta property="og:title" content="{{ titulo }}" />
+<meta property="og:description" content="{{ texto }}" />
+<meta property="og:image" content="{{ imagem }}" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="{{ titulo }}" />
+<meta name="twitter:description" content="{{ texto }}" />
+<meta name="twitter:image" content="{{ imagem }}" />
+<meta http-equiv="refresh" content="0; url={{ destino }}" />
+<script>window.location.replace({{ destino | json | safe }});</script>
+</head>
+<body><p><a href="{{ destino }}">Ver o perfil de {{ m.nome }} no AudioLab</a></p></body>
+</html>
