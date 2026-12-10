@@ -2,13 +2,18 @@
   "nome": "Ana Beatriz Carvalhido",
   "ordem": 8,
   "funcao": "Bolsista",
-  "foto": "",
-  "linkedin": "",
+  "aba": "Equipe",
   "projetos": [
     "Radioatividade",
     "Ateliê do Podcast",
-    "Escola de Narradores"
+    "Escola de Narradores",
+    "Política nas Rampas"
   ],
-  "periodo": "",
-  "vinculo": "Graduanda na FCS/UERJ"
+  "foto": "/uploads/screenshot_20261210_131541_gallery.jpg",
+  "bio": "Estudante de Jornalismo pela Universidade do Estado do Rio de Janeiro (Uerj), com sólida\ninclinação para a escrita criativa, redação literária e produção de conteúdo artístico e\ncultural. Escritora com obra autoral em fase de revisão focada na expressão da\nsubjetividade humana e na linguagem poética. Experiência em jornalismo laboratorial com\nfoco em coberturas esportivas, produção de análises críticas e resenhas de produtos\nculturais. Atuação na esfera de ensino e monitoria de língua portuguesa, bem como no\ndesenvolvimento de relatórios e projetos científicos focados em acessibilidade textual e\nliterária desde o ambiente escolar. Vivência prática na organização e logística de eventos,\ndestacando-se pelo excelente domínio da comunicação verbal e escrita",
+  "vinculo": "Graduanda de Jornalismo",
+  "email": "anabeatriz.carvalhido11@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/ana-beatriz-carvalhido-46721935a/",
+  "instagram": "https://www.instagram.com/bia.carvalhido/",
+  "periodo": "Desde de 2026.1"
 }
