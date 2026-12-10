@@ -1,6 +1,54 @@
 {
+  "nome": "Radioatividade",
+  "ordem": 8,
+  "tagline": "Jornalismo sonoro em ação: reportagens investigativas em áudio, com tempo para pesquisar e aprofundar cada tema.",
+  "tag": "Jornalismo",
+  "o_que_e": "O Radioatividade produz reportagens de radiojornalismo investigativo, mais longas e aprofundadas, com foco em inclusão social e em divulgação científica, tecnológica e cultural. Os programas são distribuídos de graça pela internet e podem ser usados por rádios comunitárias e educativas de todo o país. Entre as séries especiais estão 60 anos do Golpe Militar no Brasil, Rio Capital Mundial do Livro e uma série sobre as eleições de 2026.",
   "historia_contexto": "Feito por bolsistas e voluntários desde 2004, o programa foi ao ar na Rádio CBN, em rede local, até julho de 2016. Depois passou para as redes do AudioLab e, desde 2023, faz parte da Revista AudioLab. Em 2025, ficou em 3º lugar em duas categorias do IV Prêmio Rubra de Rádio Universitário: Reportagem Especial e Documentário.",
+  "fale_com_o_projeto": "Tem uma pauta para uma reportagem? Fale com a equipe. Rádios comunitárias e educativas podem baixar os programas de graça no RadioTube.",
+  "coordenacao": "Leonardo Puglia e Gisele Sobral",
   "ano_inicio": "2004",
+  "email": "",
+  "redes": {
+    "spotify": "https://open.spotify.com/show/40MkBIJ8HfyrAhzd0S2SgM?si=fb6ab9e31db04184 "
+  },
+  "video": "",
+  "estatisticas": [
+    {
+      "numero": "+250",
+      "rotulo": "matérias desde 2012"
+    },
+    {
+      "numero": "3",
+      "rotulo": "séries especiais"
+    },
+    {
+      "numero": "2",
+      "rotulo": "pódios no Prêmio Rubra 2025"
+    }
+  ],
+  "logo": "/uploads/radioatividade.png",
+  "capa": "",
+  "quadros": [
+    {
+      "nome": "60 anos do Golpe Militar no Brasil",
+      "descricao": "Série sobre o golpe militar de 1964, de 2024, aborda em quatro episódios as profundas transformações e os focos de resistência na sociedade brasileira durante o regime autoritário, explorando de forma multidisciplinar as interseções do período com a cultura, o futebol, o protagonismo feminino e a preservação da memória histórica. Pautado por uma rigorosa pesquisa documental e narrativa envolvente, o projeto teve seu valor e impacto intelectual reconhecidos: o primeiro episódio, Especial Golpe Militar 60 anos #1: A Cultura na Ditadura, conquistou o 3º lugar no prestigiado Prêmio Rubra 2025 na categoria Documentário. Ao longo dos episódios lançados entre 2024 e 2025, a produção reafirma a relevância de debater o passado para compreender o presente, consolidando-se como um documento fundamental na defesa dos direitos humanos, do direito à memória e do fortalecimento da democracia no país.",
+      "link": "https://open.spotify.com/show/40MkBIJ8HfyrAhzd0S2SgM?si=fb6ab9e31db04184",
+      "imagem": "/uploads/10.png"
+    },
+    {
+      "nome": " Especial Rio Capital Mundial do Livro",
+      "descricao": "A série especial Eleições 2026 foi desenvolvida com o compromisso de oferecer ao eleitor um panorama completo e acessível sobre os candidatos à Presidência da República e suas respectivas propostas de governo. Com o objetivo central de promover o voto consciente e manter o público atualizado sobre os desdobramentos da corrida eleitoral, o projeto aborda temas fundamentais para o futuro do país por meio de debates aprofundados sobre a Constituição Federal, o fortalecimento do Sistema Único de Saúde (SUS), o combate ao feminicídio, o debate sobre a jornada de trabalho e a escala 6x1, os rumos da educação pública e o impacto das redes sociais no processo democrático.   ",
+      "link": "https://open.spotify.com/show/40MkBIJ8HfyrAhzd0S2SgM?si=fb6ab9e31db04184",
+      "imagem": "/uploads/thumb-politica-nas-rampas.png"
+    },
+    {
+      "nome": "Especial Eleições 2026",
+      "descricao": "​A série especial Eleições 2026 foi desenvolvida com o compromisso de oferecer ao eleitor um panorama completo e acessível sobre os candidatos à Presidência da República e suas respectivas propostas de governo. Com o objetivo central de promover o voto consciente e manter o público atualizado sobre os desdobramentos da corrida eleitoral, o projeto aborda temas fundamentais para o futuro do país por meio de debates aprofundados sobre a Constituição Federal, o fortalecimento do Sistema Único de Saúde (SUS), o combate ao feminicídio, o debate sobre a jornada de trabalho e a escala 6x1, os rumos da educação pública e o impacto das redes sociais no processo democrático.\n",
+      "link": "https://open.spotify.com/show/6sRbfbl0COb8x7hRRitMdJ?si=18b8d17cc17c46aa",
+      "imagem": "/uploads/9.png"
+    }
+  ],
   "conteudos": [
     {
       "titulo": "Questões LGBTAQIAP+ no Brasil e Oriente Médio",
@@ -116,54 +164,11 @@
       "titulo": "Radioatividade - A influência da vitória de Luiz Inácio Lula da Silva em outros países que lutam contra a extrema-direita",
       "link": "https://open.spotify.com/episode/2NWPu4iFLLLqabmNtZZUp9?si=e47d31e02ab84365",
       "data": "28/10/2026"
+    },
+    {
+      "titulo": "Radioatividade - Estudando para Vencer: pré-vestibular social para sonhos considerados impossíveis",
+      "data": "09/12/2026",
+      "link": "https://open.spotify.com/episode/50YbwjYI8V1W0xIowDTtE8?si=cf58aa21b8734d89"
     }
-  ],
-  "ordem": 8,
-  "fale_com_o_projeto": "Tem uma pauta para uma reportagem? Fale com a equipe. Rádios comunitárias e educativas podem baixar os programas de graça no RadioTube.",
-  "logo": "/uploads/radioatividade.png",
-  "tagline": "Jornalismo sonoro em ação: reportagens investigativas em áudio, com tempo para pesquisar e aprofundar cada tema.",
-  "coordenacao": "Leonardo Puglia e Gisele Sobral",
-  "capa": "",
-  "quadros": [
-    {
-      "nome": "60 anos do Golpe Militar no Brasil",
-      "descricao": "Série sobre o golpe militar de 1964, de 2024, aborda em quatro episódios as profundas transformações e os focos de resistência na sociedade brasileira durante o regime autoritário, explorando de forma multidisciplinar as interseções do período com a cultura, o futebol, o protagonismo feminino e a preservação da memória histórica. Pautado por uma rigorosa pesquisa documental e narrativa envolvente, o projeto teve seu valor e impacto intelectual reconhecidos: o primeiro episódio, Especial Golpe Militar 60 anos #1: A Cultura na Ditadura, conquistou o 3º lugar no prestigiado Prêmio Rubra 2025 na categoria Documentário. Ao longo dos episódios lançados entre 2024 e 2025, a produção reafirma a relevância de debater o passado para compreender o presente, consolidando-se como um documento fundamental na defesa dos direitos humanos, do direito à memória e do fortalecimento da democracia no país.",
-      "link": "https://open.spotify.com/show/40MkBIJ8HfyrAhzd0S2SgM?si=fb6ab9e31db04184",
-      "imagem": "/uploads/10.png"
-    },
-    {
-      "nome": " Especial Rio Capital Mundial do Livro",
-      "descricao": "A série especial Eleições 2026 foi desenvolvida com o compromisso de oferecer ao eleitor um panorama completo e acessível sobre os candidatos à Presidência da República e suas respectivas propostas de governo. Com o objetivo central de promover o voto consciente e manter o público atualizado sobre os desdobramentos da corrida eleitoral, o projeto aborda temas fundamentais para o futuro do país por meio de debates aprofundados sobre a Constituição Federal, o fortalecimento do Sistema Único de Saúde (SUS), o combate ao feminicídio, o debate sobre a jornada de trabalho e a escala 6x1, os rumos da educação pública e o impacto das redes sociais no processo democrático.   ",
-      "link": "https://open.spotify.com/show/40MkBIJ8HfyrAhzd0S2SgM?si=fb6ab9e31db04184",
-      "imagem": "/uploads/thumb-politica-nas-rampas.png"
-    },
-    {
-      "nome": "Especial Eleições 2026",
-      "descricao": "​A série especial Eleições 2026 foi desenvolvida com o compromisso de oferecer ao eleitor um panorama completo e acessível sobre os candidatos à Presidência da República e suas respectivas propostas de governo. Com o objetivo central de promover o voto consciente e manter o público atualizado sobre os desdobramentos da corrida eleitoral, o projeto aborda temas fundamentais para o futuro do país por meio de debates aprofundados sobre a Constituição Federal, o fortalecimento do Sistema Único de Saúde (SUS), o combate ao feminicídio, o debate sobre a jornada de trabalho e a escala 6x1, os rumos da educação pública e o impacto das redes sociais no processo democrático.\n",
-      "link": "https://open.spotify.com/show/6sRbfbl0COb8x7hRRitMdJ?si=18b8d17cc17c46aa",
-      "imagem": "/uploads/9.png"
-    }
-  ],
-  "o_que_e": "O Radioatividade produz reportagens de radiojornalismo investigativo, mais longas e aprofundadas, com foco em inclusão social e em divulgação científica, tecnológica e cultural. Os programas são distribuídos de graça pela internet e podem ser usados por rádios comunitárias e educativas de todo o país. Entre as séries especiais estão 60 anos do Golpe Militar no Brasil, Rio Capital Mundial do Livro e uma série sobre as eleições de 2026.",
-  "nome": "Radioatividade",
-  "tag": "Jornalismo",
-  "video": "",
-  "email": "",
-  "estatisticas": [
-    {
-      "numero": "+250",
-      "rotulo": "matérias desde 2012"
-    },
-    {
-      "numero": "3",
-      "rotulo": "séries especiais"
-    },
-    {
-      "numero": "2",
-      "rotulo": "pódios no Prêmio Rubra 2025"
-    }
-  ],
-  "redes": {
-    "spotify": "https://open.spotify.com/show/40MkBIJ8HfyrAhzd0S2SgM?si=fb6ab9e31db04184 "
-  }
+  ]
 }
