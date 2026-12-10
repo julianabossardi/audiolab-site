@@ -2,11 +2,15 @@
   "nome": "Filipe Mostaro",
   "ordem": 1,
   "funcao": "Coordenador",
-  "foto": "/uploads/foto-filipe-mostaro-coordenador-audiolab.jpg",
-  "linkedin": "",
+  "aba": "Equipe",
   "projetos": [
     "Todos os projetos"
   ],
-  "periodo": "Desde 2022",
-  "vinculo": "Professor da FCS e do PPGCOM/UERJ"
+  "foto": "/uploads/foto-filipe-mostaro-coordenador-audiolab.jpg",
+  "bio": "\n",
+  "vinculo": "Professor da FCS e do PPGCOM/UERJ",
+  "linkedin": "",
+  "instagram": "@pipemostaro",
+  "lattes": "https://busca-cv-lattes.cnpq.br/curriculo/3127148827453320",
+  "periodo": "Desde 2022"
 }
