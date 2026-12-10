@@ -1,14 +1,18 @@
 {
   "nome": "Gustavo Vicente",
   "ordem": 3,
-  "funcao": "Pesquisador",
+  "funcao": "Bolsista Proatec",
+  "aba": "Equipe",
   "projetos": [
     "AudioLab",
     "JONAMI",
     "BadaUERJ"
   ],
-  "foto": "",
+  "foto": "/uploads/79a2bd49-d831-4707-9618-df7491b58e0f.jpg",
+  "vinculo": "Doutorando no PPGCOM/UERJ · Pesquisador",
+  "email": "gustavicente97@gmail.com",
   "linkedin": "",
-  "periodo": "",
-  "vinculo": "Doutorando no PPGCOM/UERJ · Bolsista Proatec"
+  "instagram": "https://www.instagram.com/gussvicente/",
+  "lattes": "http://lattes.cnpq.br/2304702801541030",
+  "periodo": ""
 }
