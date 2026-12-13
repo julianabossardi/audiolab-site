@@ -1,21 +1,36 @@
 {
+  "nome": "Ateliê do Podcast",
+  "ordem": 2,
+  "tagline": "Porque fazer som é uma arte: oficinas, apoio técnico e divulgação para podcasts feitos na UERJ.",
+  "tag": "Cultura",
+  "o_que_e": "O Ateliê do Podcast oferece oficinas de produção sonora e audiovisual e dá apoio técnico e de divulgação aos programas criados no projeto. São oito produtos próprios, com mais de 100 conteúdos por mês, todos feitos por bolsistas e voluntários. Também funcionamos como incubadora: ajudamos 10 laboratórios e departamentos da UERJ a ajustar formato, roteiro e linguagem de seus podcasts, levando a pesquisa da universidade ao grande público.",
   "historia_contexto": "Criado em 2023, o projeto parte da ideia de que fazer som é uma arte. Assim como o artista vai ao ateliê para pensar e criar, estudantes e professores vêm até aqui para mergulhar em uma ideia, testar, elaborar e apresentar o resultado em forma de som. Fala, vinhetas, música e silêncio criam o ambiente para que outras experiências aconteçam.",
+  "fale_com_o_projeto": "Tem um podcast na UERJ ou uma ideia de programa? Fale com a equipe do Ateliê do Podcast.",
+  "coordenacao": "Filipe Mostaro",
   "ano_inicio": "2023",
-  "conteudos": [
+  "email": "ateliedopodcastuerj@gmail.com",
+  "redes": {
+    "instagram": "https://www.instagram.com/ateliedopodcast/",
+    "spotify": "https://open.spotify.com/show/40MkBIJ8HfyrAhzd0S2SgM",
+    "amazon_music": "https://music.amazon.com.br/podcasts/2baf3f45-3e78-40ba-a92a-74ec01087f22/ateli%C3%AA-do-podcast-uerj",
+    "youtube": "https://www.youtube.com/playlist?list=PLoIMbOD4p4QS_AhBib8lz9mn7chInAWIo"
+  },
+  "video": "",
+  "estatisticas": [
     {
-      "link": "https://open.spotify.com/episode/6wPxW6Z0d6ithJKFkbcXT9?si=uu8knhtDSReYTtXyf6upvA",
-      "titulo": "ENTRETENICAST #39 - Adaptações Literárias de 2026!"
+      "numero": "+100",
+      "rotulo": "conteúdos por mês"
     },
     {
-      "titulo": "Além das Quadras #01 - Renata Heilborn",
-      "link": "https://open.spotify.com/episode/0UAMWw6relW3zhN2U8Hmoz?si=e19e1873d28d494b"
+      "numero": "+78 mil",
+      "rotulo": "visualizações por mês"
+    },
+    {
+      "numero": "10",
+      "rotulo": "parceiros na UERJ"
     }
   ],
-  "ordem": 2,
-  "fale_com_o_projeto": "Tem um podcast na UERJ ou uma ideia de programa? Fale com a equipe do Ateliê do Podcast.",
   "logo": "/uploads/aqui-patrick-post-para-instagram-45-1-.png",
-  "tagline": "Porque fazer som é uma arte: oficinas, apoio técnico e divulgação para podcasts feitos na UERJ.",
-  "coordenacao": "Filipe Mostaro",
   "capa": "/uploads/atelie-miniatura-do-youtube-1-.png",
   "quadros": [
     {
@@ -26,13 +41,13 @@
     },
     {
       "nome": "Transmissões ao vivo",
-      "descricao": "Coberturas ao vivo de eventos como o Prêmio Multishow e o Oscar.",
+      "descricao": "No mundo do entretenimento, ser capaz de fazer coberturas de eventos e acontecimentos é essencial. No Ateliê, nossa equipe aprende a exercitar as habilidades necessárias para fazer coberturas ao vivo- seja in loco ou através do Youtube. \n\nAlguns destques na nossa atuação foram a cobertura do Prêmio Multishow, da Bienal do Rio, do Festival de Inverno do Rio, do Rio Innovation Week e de premiares no Festival de Cinema do Rio. No Youtube, além da nossa live anual para cobrir o Oscar, também analisamos outras estreias e acontecimentos importantes do mundo da cultura.",
       "link": "",
       "imagem": ""
     },
     {
       "nome": "Lado C",
-      "descricao": "A partir do acervo de LPs do AudioLab, contamos o contexto de produção de cada álbum.",
+      "descricao": "Em formato de reels, a ideia para esse formato nasceu a partir do acervo de LPs do AudioLab. Desde então, ele cresceu e se tornou uma forma de destrinchar o contexto de produção dos mais diversos álbums, desde discos icônicos até os nossos favoritos. Assim, misturamos música, informação e história em um quadro divertido!",
       "link": "",
       "imagem": ""
     },
@@ -62,43 +77,30 @@
     },
     {
       "nome": "Entretenicast",
-      "descricao": "O Entretenicast é um projeto original do Ateliê do Podcast, idealizado pela aluna Anabella Leccas na aula de Comunicação em Rádio. Com o lema “Entretenicast, o mundo do entretenimento ao alcance dos seus ouvidos”, os programas abordam diversos temas das indústrias da música e do cinema, além de acumularem produções sobre datas comemorativas e um especial do Rock in Rio. As produções possuem quadros que promovem interatividade e conexão com o ouvinte, além do caráter informativo e reflexivo dos podcasts, que são feitos com tom bem humorado!",
+      "descricao": "O Entretenicast é um projeto original do Ateliê do Podcast, idealizado pela aluna Anabella Leccas na aula de Comunicação em Rádio. Com o lema “Entretenicast, o mundo do entretenimento ao alcance dos seus ouvidos”, os programas abordam diversos temas das indústrias da música e do cinema, além de acumularem produções sobre datas comemorativas e um especial do Rock in Rio. \n\nAs produções possuem quadros que promovem interatividade e conexão com o ouvinte, além do caráter informativo e reflexivo dos podcasts, que são feitos com tom bem humorado!",
       "link": "",
       "imagem": ""
     },
     {
       "nome": "Entretenidicas",
-      "descricao": "O Entretenidicas  é um quadro que se dedica à recomendação de produtos culturais ao nosso público. O apresentador faz um breve resumo da obra abordada, além de comentar curiosidades e fatos relevantes. O formato segue um tom descontraído e leve."
+      "descricao": "O Entretenidicas  é um quadro que se dedica à recomendação de produtos culturais ao nosso público. O apresentador faz um breve resumo da obra abordada, além de comentar curiosidades e fatos relevantes. O formato segue um tom descontraído e leve.",
+      "imagem": "/uploads/entreteniddicas.jpg"
     },
     {
       "nome": "Além das quadras",
       "descricao": "Da parceria entre o Ateliê do Podcast e a Escola de Narradores nasce o Além das Quadras, um espaço para conhecer o vôlei por uma nova perspectiva.\nAqui, vamos conversar sobre as histórias, os bastidores e as pessoas que fazem do esporte muito mais do que aquilo que acontece dentro da quadra.",
-      "link": "https://open.spotify.com/episode/0UAMWw6relW3zhN2U8Hmoz?si=b74d69394f4947cf"
+      "link": "https://open.spotify.com/episode/0UAMWw6relW3zhN2U8Hmoz?si=b74d69394f4947cf",
+      "imagem": ""
     }
   ],
-  "o_que_e": "O Ateliê do Podcast oferece oficinas de produção sonora e audiovisual e dá apoio técnico e de divulgação aos programas criados no projeto. São oito produtos próprios, com mais de 100 conteúdos por mês, todos feitos por bolsistas e voluntários. Também funcionamos como incubadora: ajudamos 10 laboratórios e departamentos da UERJ a ajustar formato, roteiro e linguagem de seus podcasts, levando a pesquisa da universidade ao grande público.",
-  "nome": "Ateliê do Podcast",
-  "tag": "Cultura",
-  "video": "",
-  "email": "ateliedopodcastuerj@gmail.com",
-  "estatisticas": [
+  "conteudos": [
     {
-      "numero": "+100",
-      "rotulo": "conteúdos por mês"
+      "link": "https://open.spotify.com/episode/6wPxW6Z0d6ithJKFkbcXT9?si=uu8knhtDSReYTtXyf6upvA",
+      "titulo": "ENTRETENICAST #39 - Adaptações Literárias de 2026!"
     },
     {
-      "numero": "+78 mil",
-      "rotulo": "visualizações por mês"
-    },
-    {
-      "numero": "10",
-      "rotulo": "parceiros na UERJ"
+      "titulo": "Além das Quadras #01 - Renata Heilborn",
+      "link": "https://open.spotify.com/episode/0UAMWw6relW3zhN2U8Hmoz?si=e19e1873d28d494b"
     }
-  ],
-  "redes": {
-    "instagram": "https://www.instagram.com/ateliedopodcast/",
-    "spotify": "https://open.spotify.com/show/40MkBIJ8HfyrAhzd0S2SgM",
-    "amazon_music": "https://music.amazon.com.br/podcasts/2baf3f45-3e78-40ba-a92a-74ec01087f22/ateli%C3%AA-do-podcast-uerj",
-    "youtube": "https://www.youtube.com/playlist?list=PLoIMbOD4p4QS_AhBib8lz9mn7chInAWIo"
-  }
+  ]
 }
