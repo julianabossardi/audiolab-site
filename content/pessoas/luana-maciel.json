@@ -2,11 +2,12 @@
   "nome": "Luana Maciel",
   "ordem": 16,
   "funcao": "Bolsista",
-  "foto": "",
-  "linkedin": "",
+  "aba": "Equipe",
   "projetos": [
     "Ateliê do Podcast"
   ],
-  "periodo": "",
-  "vinculo": "Graduanda na FCS/UERJ"
+  "foto": "",
+  "vinculo": "Graduanda na FCS/UERJ",
+  "linkedin": "",
+  "periodo": ""
 }
